@@ -1,0 +1,189 @@
+<main>
+  <section class="header f-center">
+    <h1>Darkest House / Woods</h1>
+    
+  </section>
+
+  <section class="blank f-center">
+   
+  </section>
+
+  <section class="name f-col nowrap">
+    <h3>Name</h3>
+    <textarea name="attr_name"></textarea>
+  </section>
+
+  <section class="wounds f-col nowrap">
+    <h3>Wounds</h3>
+    <textarea name="attr_wounds"></textarea>
+  </section>
+
+   <section class="doom f-col nowrap">
+    <h3>Doom</h3>
+    <textarea name="attr_doon"></textarea>
+  </section>
+
+<section class="rating">
+  <h3>Over Rating</h3>
+
+  <div class="rating-row">
+
+    <input type="number" name="attr_ratingvalue" value="3">
+
+      <select name="attr_rollmode">
+        <option value="2d6">Normal</option>
+        <option value="3d6kh2">Boon</option>
+        <option value="3d6kl2">Bane</option>
+      </select>
+
+      <input type="hidden" name="attr_roll_label">
+
+    <button type="roll" name="roll_body" value="&{template:rolls} {{title=Standard roll: @{roll_label} }} {{subtitle=@{character_name} }} {{Roll=[[ @{rollmode} + @{ratingvalue} ]]}}"> </button>
+
+  </div>
+</section>
+
+  <section class="general f-col wrap">
+     <h3>General Triats</h3>
+    <fieldset class="repeating_general">
+        <input name="attr_generalname" type="text" >
+          
+    </fieldset>
+  </section>
+
+<section class="power f-col">
+  <h3>Modified Ratings</h3>
+
+  <fieldset class="repeating_power">
+    
+    <div class="power-row">
+
+      <input name="attr_powername" type="text">
+
+      <input type="number" name="attr_powervalue" value="3">
+
+      <select name="attr_rollmodeMod">
+        <option value="2d6">Normal</option>
+        <option value="3d6kh2">Boon</option>
+        <option value="3d6kl2">Bane</option>
+      </select>
+
+      <input type="hidden" name="attr_roll_label_Mod">
+
+     
+
+     <button type="roll" name="roll_body_Mod" value="&{template:rolls} {{title=Modified Roll: @{roll_label_Mod}}} {{subtitle=@{character_name}}} {{Roll=[[ @{rollmodeMod} + @{powervalue} ]]}}"></button>
+
+    </div>
+
+  </fieldset>
+</section>
+
+  <section class="general f-col wrap">
+     <h3>General Triats</h3>
+    <fieldset class="repeating_general">
+        <input name="attr_generalname" type="text" >
+         
+      
+    </fieldset>
+            
+    </div>
+    </fieldset>
+  </section>
+
+   <section class="bb f-col">
+    <h3>Boons/Banes in Effect</h3>
+    <fieldset class="repeating_bb">
+        <input name="attr_bbname" type="text" >
+      
+        
+      
+    </fieldset>
+  </section>
+
+     <section class="special f-col">
+    <h3>Special Abilities</h3>
+    <fieldset class="repeating_special">
+        <input name="attr_specialname" type="text" >
+       
+      
+    </fieldset>
+  </section>
+
+     <section class="equipment f-col">
+    <h3>Equipment</h3>
+    <fieldset class="repeating_equipment">
+        <input name="attr_equipmentname" type="text" >
+        
+       
+      
+    </fieldset>
+  </section>
+ 
+
+  <footer class="f-col f-center">
+    <span>Made by Dmented for Wayfarers</span>
+  </footer>
+
+ 
+
+</main>
+
+<!-- Datalists & thing that don't show directly on sheet -->
+
+<datalist id="class">
+    <option value="Fighter">Fighter</option>
+    <option value="Mage">Mage</option>
+    <option value="Expert">Expert</option>
+</datalist>
+
+<!-- roll template -->
+
+<rolltemplate class="sheet-rolltemplate-rolls">
+  <div class="sheet-container">
+    <div class="sheet-header">
+      {{#title}}<div class="sheet-title">{{title}}</div>{{/title}}
+      {{#name}}<div class="sheet-name">{{name}}</div>{{/name}}
+      {{#subtitle}}<div class="sheet-subtitle">{{subtitle}}</div>{{/subtitle}}
+    </div>
+   <div class="sheet-content">
+      {{#allprops() title name subtitle desc}}
+      <div class="sheet-key">{{key}}</div>
+      <div class="sheet-value">{{value}}</div>
+      {{/allprops() title name subtitle desc}}
+      {{#desc}}<div class="sheet-desc">{{desc}}</div>{{/desc}}
+    </div>
+  </div>
+</rolltemplate>
+
+      <script type="text/worker">
+        on("change:rollmode", function(eventInfo) {
+        let label = "Normal";
+        if (eventInfo.newValue === "3d6kh2") label = "Boon";
+        if (eventInfo.newValue === "3d6kl2") label = "Bane";
+
+        setAttrs({
+          roll_label: label
+        });
+      });
+
+        on("change:repeating_power:rollmodeMod", function(eventInfo) {
+
+      const map = {
+        "2d6": "Normal",
+        "3d6kh2": "Boon",
+        "3d6kl2": "Bane"
+      };
+
+      const rowID = eventInfo.sourceAttribute.split('_')[2];
+
+      const update = {};
+      update[`repeating_power_${rowID}_roll_label_Mod`] =
+        map[eventInfo.newValue] || "Normal";
+
+      setAttrs(update);
+    });
+      </script>
+      
+
+   

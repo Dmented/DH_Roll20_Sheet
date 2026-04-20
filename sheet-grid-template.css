@@ -1,0 +1,338 @@
+
+/*----------------- Main Layout ------------------*/
+
+/* A CSS Grid example using "grid-template-areas"
+  https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-areas
+*/
+main {
+  display: grid;
+  width: 1200px;
+  height: 800px;
+  grid-gap: 4px;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-template-rows: 80px 90px 90px 1fr 1fr 1fr 15px;
+  grid-template-areas:"header header  header  header"
+                      "name  name name name"
+                      "doom  doom rating  rating"
+                      "wounds wounds    general    general"
+                      "power power  bb  bb"
+                      "special special  equipment equipment"
+                      "footer footer footer footer";
+}
+
+/*----------------- GENERAL CSS ------------------*/
+
+section {
+    padding: 5px;
+    border-style: solid;
+}
+
+/* CSS Flexbox styling, used for adjusting how content inside section behaves */
+.f-col {
+  display: flex;
+  flex-direction: column;
+}
+.f-row {
+  display: flex;
+  flex-direction: row;
+}
+.wrap {
+  display: flex;
+  flex-wrap: wrap;
+}
+.nowrap {
+  display: flex;
+  flex-wrap: nowrap;
+}
+.f-center {
+  align-items: center;
+  justify-content: center;
+}
+
+
+/*----------------- Text & Input styling -----------------*/
+
+@import url("https://fonts.googleapis.com/css?family=Lexend&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Butcherman&display=swap");
+
+
+/* these are for overwriting default CSS that comes from Roll20 */
+
+.charsheet,
+.charsheet input,
+.charsheet select,
+.charsheet textarea,
+.charsheet button {
+  font-family: "Butcherman", cursive !important;
+}
+.charsheet h1{
+  font-family: "Butcherman", cursive;
+  text-align: center;
+}
+
+
+.charsheet h3{
+  font-family: "Butcherman", cursive;
+  text-align: center;
+}
+
+.charsheet label{
+  margin: 3px;
+  padding: 3px 0 0 0;
+}
+
+
+.charsheet input[type="roll"],
+.charsheet input[type="number"] {
+  margin: 2px 6px;
+  font-family: "Lexend", sans-serif;
+
+}
+
+.charsheet input[type="text"]
+ {
+  margin: 5px 6px;
+  font-family: "Lexend", sans-serif;
+  width: 95%;
+}
+
+.charsheet textarea {
+  width: 95%;
+  height: 90%;
+}
+
+/*------------- Section-specific CSS -------------*/
+
+
+
+.header {
+  grid-area: header;
+  font-family: "Butcherman", system-ui;
+  background-color: rgb(196, 196, 196);
+  flex-direction: column;
+}
+
+.name {
+  grid-area: name;
+  background-color: rgb(196, 196, 196);  
+}
+
+.doom {
+  grid-area: doom;
+  background-color: rgb(196, 196, 196);  
+}
+
+.wounds {
+  grid-area: wounds;
+  background-color: rgb(196, 196, 196);  
+}
+
+.rating{
+  grid-area: rating;
+  background-color: rgb(196, 196, 196);  
+}
+
+.blank {
+  grid-area: blank;
+  border-color: transparent;
+  flex-direction: column;
+}
+
+.skill {
+  grid-area: skill;
+  background-color: rgb(196, 196, 196);
+  justify-content: space-evenly;
+}
+
+.general {
+  grid-area: general;
+  background-color: rgb(196, 196, 196);
+}
+
+.power {
+  grid-area: power;
+  background-color: rgb(196, 196, 196);
+}
+
+.power .repcontainer[data-groupname="repeating_power"]{
+  padding-bottom: 0.2em;
+}
+
+.power .repcontainer[data-groupname="repeating_power"] .repitem{
+  margin: 4px 0px;
+}
+
+.general {
+  grid-area: general;
+  background-color: rgb(196, 196, 196);
+}
+
+.general .repcontainer[data-groupname="repeating_general"]{
+  padding-bottom: 0.2em;
+}
+
+.general .repcontainer[data-groupname="repeating_general"] .repitem{
+  margin: 4px 0px;
+}
+
+.bb {
+  grid-area: bb;
+  background-color: rgb(196, 196, 196);
+}
+
+.bb .repcontainer[data-groupname="repeating_bb"]{
+  padding-bottom: 0.2em;
+}
+
+.bb .repcontainer[data-groupname="repeating_bb"] .repitem{
+  margin: 4px 0px;
+}
+
+.special {
+  grid-area: special;
+  background-color: rgb(196, 196, 196);
+}
+
+.special .repcontainer[data-groupname="repeating_special"]{
+  padding-bottom: 0.2em;
+}
+
+.special .repcontainer[data-groupname="repeating_special"] .repitem{
+  margin: 4px 0px;
+}
+
+.equipment {
+  grid-area: equipment;
+  background-color: rgb(196, 196, 196);
+}
+
+.equipment .repcontainer[data-groupname="repeating_equipment"]{
+  padding-bottom: 0.2em;
+}
+
+.equipment .repcontainer[data-groupname="repeating_equipment"] .repitem{
+  margin: 4px 0px;
+}
+
+.attack {
+  grid-area: attack;
+  background-color: rgb(196, 196, 196);
+}
+
+.inv {
+  grid-area: inv;
+  background-color: rgb(196, 196, 196);
+}
+
+.misc {
+  grid-area: misc;
+  background-color: rgb(196, 196, 196);
+}
+
+footer {
+  grid-area: footer;
+  background-color: rgb(196, 196, 196);
+}
+
+.rating-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;   
+  gap: 6px;
+}
+
+/* Normalize Roll20 form elements */
+.rating-row input,
+.rating-row button{
+  margin: 0;
+  height: 24px;          
+  box-sizing: border-box;
+}
+
+.rating-row select {
+  margin: 0;
+  height: 28px;          
+  box-sizing: border-box;
+}
+
+.power-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Keep inputs aligned and same height */
+.power-row input,
+.power-row button {
+  margin: 0;
+  height: 24px;
+  box-sizing: border-box;
+}
+
+.power-row select {
+  margin: 0;
+  height: 28px;
+  box-sizing: border-box;
+}
+
+
+/* Prevent weird select baseline issues */
+.power-row select {
+  display: inline-block;
+}
+
+.charsheet .hidden-label {
+  display: none;
+}
+
+/*------------------------------------*\
+  #ROLL TEMPLATES
+\*------------------------------------*/
+
+.sheet-rolltemplate-rolls {
+  font-family: "Butcherman";
+}
+.sheet-rolltemplate-rolls .sheet-container {
+  border: 3px solid black;
+  border-radius: 3px;
+}
+.sheet-rolltemplate-rolls .sheet-header {
+  background-color: var(--header-bg-color, #a83521);
+  color: var(--header-text-color, #000000);
+  text-align: left;
+  text-transform: capitalize;
+  padding: 5px;
+  border-bottom: 2px solid black;
+}
+.sheet-rolltemplate-rolls .sheet-title,
+.sheet-rolltemplate-rolls .sheet-name {
+  font-size: 1.4em;
+  font-weight: bold;
+}
+.sheet-rolltemplate-rolls .sheet-subtitle {
+  font-size: 1em;
+}
+.sheet-rolltemplate-rolls .sheet-container {
+  --header-bg-color: rgb(110, 31, 31);
+  --header-text-color: #ffffff;
+}
+
+.sheet-rolltemplate-rolls .sheet-content {
+  display: grid;
+  background: rgb(235, 235, 235);
+  grid-template-columns: auto auto;
+  line-height: 1.4em;
+}
+.sheet-rolltemplate-rolls .sheet-content > div {
+  padding: 5px;
+}
+.sheet-rolltemplate-rolls .sheet-content .sheet-key {
+  font-weight: bold;
+  padding-right: 10px;
+  text-align: right;
+}
+.sheet-rolltemplate-rolls .sheet-content :nth-child(4n+3),
+.sheet-rolltemplate-rolls .sheet-content :nth-child(4n) {
+  background: rgb(235, 235, 235);
+}
